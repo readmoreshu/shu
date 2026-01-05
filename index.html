@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>MISSION: BOOKWORM 📖</title>
+    <style>
+        :root { --loid-green: #4a5d4e; --anya-pink: #ffb7c5; --yor-red: #9e1b32; --paper-white: #fdf6e3; }
+        body { background-color: #e2e8ce; font-family: "Microsoft JhengHei", sans-serif; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; background-image: radial-gradient(#bbc4a3 1px, transparent 1px); background-size: 20px 20px; }
+        .container { max-width: 550px; width: 100%; text-align: center; }
+        .stats-box { background-color: var(--loid-green); color: #fff; border-radius: 10px; padding: 25px; margin-bottom: 30px; border: 4px solid #333; box-shadow: 8px 8px 0px rgba(0,0,0,0.2); position: relative; }
+        .stats-box .count { font-size: 4.5rem; font-weight: bold; font-family: 'Courier New', monospace; }
+        .quick-log { background: white; border: 2px solid #333; border-radius: 10px; padding: 15px; margin-bottom: 20px; text-align: left; }
+        .log-item { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 5px 0; border-bottom: 1px dashed #eee; }
+        .book-card { background: var(--paper-white); border-radius: 5px; padding: 25px; margin-bottom: 25px; border: 2px solid #333; box-shadow: 5px 5px 0px var(--loid-green); position: relative; text-align: left; }
+        .title { font-size: 1.4rem; font-weight: bold; color: var(--loid-green); border-bottom: 2px solid var(--anya-pink); display: inline-block; margin-bottom: 10px; }
+        .author { font-size: 0.9rem; color: #555; margin-bottom: 15px; font-weight: bold; }
+        .quote { background: white; border: 1px dashed #333; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .quote::before { content: "WAKU WAKU! 💡"; display: block; font-size: 0.8rem; color: var(--yor-red); font-weight: bold; }
+        .date-tag { position: absolute; top: -12px; left: 15px; background: var(--yor-red); color: white; padding: 4px 15px; font-size: 0.8rem; font-weight: bold; transform: skew(-10deg); }
+        .buy-link { display: block; text-align: center; background: #27ae60; color: white; text-decoration: none; padding: 10px; border-radius: 5px; font-weight: bold; border: 2px solid #333; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="quick-log">
+        <h4>📋 快速閱覽清單</h4>
+        <div id="quick-list"></div>
+    </div>
+    <div class="stats-box">
+        <p>MISSION: BOOKWORM 🕵️‍♂️</p>
+        <div id="total-read" class="count">00</div>
+    </div>
+    <div id="book-list">
+        </div>
+</div>
+<script>
+    window.onload = function() {
+        const cards = document.getElementsByClassName('book-card');
+        const quickList = document.getElementById('quick-list');
+        document.getElementById('total-read').innerHTML = (cards.length < 10 ? '0' : '') + cards.length;
+        for (let card of cards) {
+            const title = card.querySelector('.title').innerText;
+            const date = card.querySelector('.date-tag').innerText.replace('DATE: ', '');
+            quickList.innerHTML += `<div class="log-item"><span><b>${title}</b></span><span>${date}</span></div>`;
+        }
+    };
+</script>
+</body>
+</html>
